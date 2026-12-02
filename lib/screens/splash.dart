@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mini_project/Routes/app_routes.dart';
 
 import 'dart:async';
-
-import 'package:mini_project/Login.dart';
 
 class Splashscreen extends StatefulWidget {
   const Splashscreen({super.key});
@@ -15,11 +14,11 @@ class _SplashscreenState extends State<Splashscreen> {
   @override
   void initState() {
     super.initState();
+
     Timer(Duration(seconds: 5), () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => Loginpage()),
-      );
+      if (!mounted) return;
+
+      Navigator.pushReplacementNamed(context, AppRoutes.login);
     });
   }
 
@@ -45,6 +44,7 @@ class _SplashscreenState extends State<Splashscreen> {
                     fontWeight: FontWeight.bold,
                     fontSize: 25,
                     color: Color(0xFF0D2B78),
+                    height: 0.9,
                   ),
                 ),
                 Text(
@@ -53,6 +53,7 @@ class _SplashscreenState extends State<Splashscreen> {
                     fontWeight: FontWeight.bold,
                     fontSize: 25,
                     color: Color(0xFF0D2B78),
+                    height: 0.9,
                   ),
                 ),
                 Text(
