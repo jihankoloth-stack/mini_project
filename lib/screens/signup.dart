@@ -14,95 +14,98 @@ class _SignupState extends State<Signup> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child:Padding(padding:EdgeInsetsGeometry.symmetric(horizontal: 35),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(height: 150,),
-            Text("Create Account",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 35,
-              color: Color(0xFF1D4ED8),
-              height: 0.9
-            ),
-            ),
-            Text("Get started with us",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-              color: Color(0xFF1D4ED8)
-            ),
-            ),
-           
-            SizedBox(height: 40,),
-           CustomTextfield(
-            hintText:"Full Name" , 
-            prefixIcon:Icons.person,
-            labelText: "Full Name",
-            ), 
-            SizedBox(height: 10,),
-           CustomTextfield(
-            hintText:"Email Address" , 
-            prefixIcon:Icons.person,
-            labelText: "Email Address",
-            ),
-             SizedBox(height: 10,),
-           CustomTextfield(
-            hintText:"Password" , 
-            obscureText: true,
-            prefixIcon:Icons.person,
-            labelText: "Password",
-            ),
-             SizedBox(height: 10,),
-           CustomTextfield(
-            hintText:"Conform Password" , 
-            obscureText: true,
-            prefixIcon:Icons.person,
-            labelText: "Conform Password",
-            ),
-            SizedBox(height: 30,),
-            SizedBox(
-              width: double.infinity,
-              height: 45,
-              child: ElevatedButton(onPressed: (){
-                Navigator.pushNamed(context, AppRoutes.login);
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xFF1D4ED8),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10)
-                )
-              ),
-               child: Text("Sign in",
-               style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 18
-               ),
-               )
-               ),
-            ),
-            SizedBox(height: 3,),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-               Text("Already have an account?",
-               style: TextStyle(
+        child:SingleChildScrollView(
+          child: Padding(padding:EdgeInsetsGeometry.symmetric(horizontal: 35),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: 150,),
+              Text("Create Account",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 35,
                 color: Color(0xFF1D4ED8),
-               ),
-               ),
-               TextButton(onPressed: (){}, 
-               style:TextButton.styleFrom(
-               ),
-               child:Text("Login") 
-               )
-              ],
-            )
-
-          ],
-        ),
-         ) 
+                height: 0.9
+              ),
+              ),
+              Text("Get started with us",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+                color: Color(0xFF1D4ED8)
+              ),
+              ),
+             
+              SizedBox(height: 40,),
+             CustomTextfield(
+              hintText:"Full Name" , 
+              prefixIcon:Icons.person,
+              labelText: "Full Name",
+              ), 
+              SizedBox(height: 15,),
+             CustomTextfield(
+              hintText:"Email Address" , 
+              prefixIcon:Icons.person,
+              labelText: "Email Address",
+              ),
+               SizedBox(height: 15
+               ,),
+             CustomTextfield(
+              hintText:"Password" , 
+              obscureText: true,
+              prefixIcon:Icons.person,
+              labelText: "Password",
+              ),
+               SizedBox(height: 15
+               ,),
+             CustomTextfield(
+              hintText:"Conform Password" , 
+              obscureText: true,
+              prefixIcon:Icons.person,
+              labelText: "Conform Password",
+              ),
+              SizedBox(height: 30,),
+              SizedBox(
+                width: double.infinity,
+                height: 45,
+                child: ElevatedButton(onPressed: (){
+                  Navigator.pushNamed(context, AppRoutes.login);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color(0xFF1D4ED8),
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15
+                    )
+                  )
+                ),
+                 child: Text("Sign in",
+                 style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18
+                 ),
+                 )
+                 ),
+              ),
+              SizedBox(height: 3,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                 Text("Already have an account?",
+                 style: TextStyle(
+                  color: Color(0xFF1D4ED8),
+                 ),
+                 ),
+                 TextButton(onPressed: (){}, 
+                 child:Text("Login") 
+                 )
+                ],
+              )
+          
+            ],
+          ),
+           ),
+        ) 
         ),
     );
   }

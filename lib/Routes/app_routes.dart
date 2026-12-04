@@ -1,12 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:mini_project/screens/Login.dart';
+import 'package:mini_project/screens/home.dart';
 import 'package:mini_project/screens/signup.dart';
 import 'package:mini_project/screens/splash.dart';
 
 class AppRoutes {
   static String splash="/";
   static String login ="/login";
-  static String signup = "/Signup";
+  static String signup = "/signup";
   static String home ="/home";
   static String quote ="/quote";
   static String topic = "/topic";
@@ -25,6 +26,7 @@ class AppRoutes {
   splash:(context) => Splashscreen(),
   login:(context) => Loginpage(),
   signup:(context) => Signup(),
+  home:(context) => Home(),
  };
 }                                                  
 
