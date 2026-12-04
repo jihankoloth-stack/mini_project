@@ -4,7 +4,7 @@ class AppTheme {
 
 static const Color primaryColor = Color(0xFF1D4ED8);
 
-static const Color backgroundColor = Color(0xFFEFF6FF);
+static const Color backgroundColor = Colors.white;
 
 static const Color buttonColor = Color(0xFF192653);
 
@@ -15,13 +15,7 @@ static ThemeData lightTheme = ThemeData(
     primaryColor: primaryColor,
     scaffoldBackgroundColor: backgroundColor,
     
-    // elevatedButtonTheme: ElevatedButtonThemeData(
-    //     style: ButtonStyle(
-    //         backgroundColor: WidgetStatePropertyAll(buttonColor),
-    //         foregroundColor: WidgetStatePropertyAll(Colors.white),
-    //     )
-    // ),
-
+  
 
 );
 }
