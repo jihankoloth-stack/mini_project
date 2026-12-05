@@ -10,14 +10,32 @@ class CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color:Color(0xFFD4E4FC) ,
       child: ListTile(
-        title:Text(name),
+        title:Text(name,
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 17,
+          color: Color(0xFF001047)
+        ),
+        ),
         leading: Icon(Icons.person),
         trailing: Container(
-          width: 70,
-          height: 20,
+          width: 80,
+          height: 35,
+          padding: EdgeInsets.all(0),
           decoration:BoxDecoration(
-            color: Colors.amber,
+            color: Color(0xFFC8F0E2),
+            borderRadius: BorderRadius.circular(15)
+          ),
+          child: TextButton(onPressed: (){}, 
+          child: Text("Mark Done",
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF246026)
+          ),
+          ),
           ),
         ),
       ),

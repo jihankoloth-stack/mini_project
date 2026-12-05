@@ -11,6 +11,28 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  List <Map<String,String>>students=[
+    {"name":"Muhammed Jihan","topic":"Quote"},
+    {"name":"Scarlett","topic":"Topic Presentation"},
+    {"name":"Chris Hemsworth","topic":"Self Introduction"},
+    {"name":"John Wick","topic":"National news"},
+    {"name":"Tony Stark","topic":"Inter National news"},
+    {"name":"Chris Evans","topic":"Word of the Day"},
+    
+  ];
+
+  List<Map<String,String>>categories =[
+    {"title":"Quote","routes":AppRoutes.quote},
+    {"title":"Topic","routes":AppRoutes.topic},
+    {"title":"Self Intro","routes":AppRoutes.selfintro},
+    {"title":"Word of the Day","routes":AppRoutes.wordoftheDay},
+    {"title":"National news","routes":AppRoutes.nationalnews},
+    {"title":"Inter national news","routes":AppRoutes.international},
+    {"title":"Tech news","routes":AppRoutes.technews},
+
+
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,26 +75,18 @@ class _HomeState extends State<Home> {
             children: [
               SizedBox(
                 height: 40,
-                child: SingleChildScrollView(
+                child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      SizedBox(width: 1),
-                      CategoryButton(title: "Quote",onPressed: ()=>Navigator.pushNamed(context, AppRoutes.quote),),
-                      SizedBox(width: 10),
-                      CategoryButton(title: "Topic",onPressed: () =>Navigator.pushNamed(context, AppRoutes.topic) ,),
-                      SizedBox(width: 10),
-                      CategoryButton(title: "Self Intro",onPressed: () => Navigator.pushNamed(context, AppRoutes.selfintro),),
-                      SizedBox(width: 10),
-                      CategoryButton(title: "Word of the Day ",onPressed: () => Navigator.pushNamed(context, AppRoutes.wordoftheDay),),
-                      SizedBox(width: 10),
-                      CategoryButton(title: "National news",onPressed: () => Navigator.pushNamed(context, AppRoutes.nationalnews),),
-                      SizedBox(width: 10),
-                      CategoryButton(title: "Inter national news",onPressed: () => Navigator.pushNamed(context, AppRoutes.international),),
-                      SizedBox(width: 10),
-                      CategoryButton(title: "Tech news",onPressed: () => Navigator.pushNamed(context, AppRoutes.technews),),
-                    ],
-                  ),
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: CategoryButton(
+                        title:categories[index]["title"]!, 
+                        onPressed: (){
+                          Navigator.pushNamed(context, categories[index]["routes"]!);
+                        }),
+                    );
+                  },
                 ),
               ),
               SizedBox(height: 10),
@@ -118,36 +132,15 @@ class _HomeState extends State<Home> {
               ),
               SizedBox(height: 10),
               Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      StudentsCard(
-                        name: "Muhammed jihan",
-                         topic: "Quote"
-                         ),
-                      StudentsCard( 
-                        name: "Muhammed Asmil",
-                        topic: "Topic Presentation",
-                        ),
-                      StudentsCard(
-                        name: "Riswan", 
-                        topic: "Self Introduction"
-                        ),
-                      StudentsCard(
-                        name: "John Wick", 
-                        topic: "National news"
-                        ),
-                      StudentsCard(
-                        name: "Tony Stark",
-                        topic: "Inter National news",
-                        ),
-                      StudentsCard(
-                        name: "Chris Evans",
-                        topic: "Word of the Day",
-                      ),
-                    ],
+                child: ListView.builder(
+                  itemCount: students.length,
+                  itemBuilder: (context, index) {
+                return StudentsCard
+                (name: students[index]["name"]!,
+                 topic: students[index]["topic"]!
+                 );
+                  },
                   ),
-                ),
               ),
               SizedBox(height: 10),
 

@@ -30,6 +30,7 @@ class _QuoteState extends State<Quote> {
            Container(
             height: 50,
             width: double.infinity,
+            padding: EdgeInsets.all(2),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               color:Color(0xFFD4E4FC)
