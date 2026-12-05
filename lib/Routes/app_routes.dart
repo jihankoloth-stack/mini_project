@@ -1,5 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:mini_project/screens/Login.dart';
+import 'package:mini_project/screens/category_screen/Quote.dart';
+import 'package:mini_project/screens/category_screen/Topic.dart';
+import 'package:mini_project/screens/category_screen/international.dart';
+import 'package:mini_project/screens/category_screen/national.dart';
+import 'package:mini_project/screens/category_screen/selfintro.dart';
+import 'package:mini_project/screens/category_screen/tech.dart';
+import 'package:mini_project/screens/category_screen/wordoftheday.dart';
 import 'package:mini_project/screens/home.dart';
 import 'package:mini_project/screens/signup.dart';
 import 'package:mini_project/screens/splash.dart';
@@ -27,6 +34,14 @@ class AppRoutes {
   login:(context) => Loginpage(),
   signup:(context) => Signup(),
   home:(context) => Home(),
+  quote:(context) => Quote(),
+  topic:(context) => Topic(),
+  selfintro:(context) => Selfintro(),
+  wordoftheDay:(context) => Wordoftheday(),
+  nationalnews:(context) => National(),
+  international:(context) => International(),
+  technews:(context) => Tech(),
+
  };
 }                                                  
 

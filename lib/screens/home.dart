@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mini_project/Routes/app_routes.dart';
 import 'package:mini_project/widgets/category_button.dart';
 import 'package:mini_project/widgets/students_card.dart';
 
@@ -57,19 +58,19 @@ class _HomeState extends State<Home> {
                   child: Row(
                     children: [
                       SizedBox(width: 1),
-                      CategoryButton(title: "Quote"),
+                      CategoryButton(title: "Quote",onPressed: ()=>Navigator.pushNamed(context, AppRoutes.quote),),
                       SizedBox(width: 10),
-                      CategoryButton(title: "Topic"),
+                      CategoryButton(title: "Topic",onPressed: () =>Navigator.pushNamed(context, AppRoutes.topic) ,),
                       SizedBox(width: 10),
-                      CategoryButton(title: "Self Intro"),
+                      CategoryButton(title: "Self Intro",onPressed: () => Navigator.pushNamed(context, AppRoutes.selfintro),),
                       SizedBox(width: 10),
-                      CategoryButton(title: "Word of the Day "),
+                      CategoryButton(title: "Word of the Day ",onPressed: () => Navigator.pushNamed(context, AppRoutes.wordoftheDay),),
                       SizedBox(width: 10),
-                      CategoryButton(title: "National news"),
+                      CategoryButton(title: "National news",onPressed: () => Navigator.pushNamed(context, AppRoutes.nationalnews),),
                       SizedBox(width: 10),
-                      CategoryButton(title: "Inter national news"),
+                      CategoryButton(title: "Inter national news",onPressed: () => Navigator.pushNamed(context, AppRoutes.international),),
                       SizedBox(width: 10),
-                      CategoryButton(title: "Tech news"),
+                      CategoryButton(title: "Tech news",onPressed: () => Navigator.pushNamed(context, AppRoutes.technews),),
                     ],
                   ),
                 ),
@@ -120,17 +121,26 @@ class _HomeState extends State<Home> {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      StudentsCard(name: "Muhammed jihan", topic: "Quote"),
                       StudentsCard(
+                        name: "Muhammed jihan",
+                         topic: "Quote"
+                         ),
+                      StudentsCard( 
                         name: "Muhammed Asmil",
                         topic: "Topic Presentation",
-                      ),
-                      StudentsCard(name: "Riswan", topic: "Self Introduction"),
-                      StudentsCard(name: "John Wick", topic: "National news"),
+                        ),
+                      StudentsCard(
+                        name: "Riswan", 
+                        topic: "Self Introduction"
+                        ),
+                      StudentsCard(
+                        name: "John Wick", 
+                        topic: "National news"
+                        ),
                       StudentsCard(
                         name: "Tony Stark",
                         topic: "Inter National news",
-                      ),
+                        ),
                       StudentsCard(
                         name: "Chris Evans",
                         topic: "Word of the Day",

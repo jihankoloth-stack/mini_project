@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import 'package:mini_project/widgets/category_card.dart';
+
+class Quote extends StatefulWidget {
+  const Quote({super.key});
+
+  @override
+  State<Quote> createState() => _QuoteState();
+}
+
+class _QuoteState extends State<Quote> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("QUATE",
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 25,
+          color: Colors.white
+        ),
+        ),
+        centerTitle: true,
+        backgroundColor: Color(0xFF192653),
+      ),
+      body: SafeArea(
+        child:Padding(padding: EdgeInsets.all(10),
+        child: Column(
+          children: [
+           Container(
+            height: 50,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color:Color(0xFFD4E4FC)
+            ),
+             child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Icon(Icons.format_quote,size: 30,),
+             
+                Row(
+                  children:[ 
+                    Text("Quotes",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20
+                  ),
+                  ),
+                  SizedBox(width: 215,),
+                
+             
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 3,vertical: 2),
+                  width: 75,
+                  // height: 30,
+                  decoration: BoxDecoration(
+                    
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10)
+                  ),
+                  child: Text("3/10 Done",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold
+                  ),
+                  ),
+                ),
+                  ]
+                ),
+             
+             
+              ],
+             ),
+           ),
+           SizedBox(height: 8,),
+           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+             children: [
+               Text("Students Who Need to Speak",
+               style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 15
+               ),
+               ),
+               TextButton(onPressed: (){},
+                child: Text("See all")
+                ),
+             ],
+           ),
+           SizedBox(height: 10,),
+           CategoryCard(name: "jihan"),
+           CategoryCard(name: "jihan"),
+
+
+
+
+          ],
+        ),
+        )
+         ),
+    );
+  }
+}
