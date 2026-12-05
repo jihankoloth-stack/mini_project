@@ -10,7 +10,6 @@ class Tech extends StatefulWidget {
 
 class _TechState extends State<Tech> {
    List<Map<String, String>> students = [
-    {"name": "jihan"},
     {"name": "Riswan"},
     {"name": "Scarlett"},
     {"name": "John Wick"},
@@ -19,6 +18,8 @@ class _TechState extends State<Tech> {
  List<Map<String, String>> completed = [
     {"name": "Chris Evans"},
     {"name": "Ashmil"},
+    {"name": "jihan"},
+
 
   ];
   @override
@@ -26,7 +27,7 @@ class _TechState extends State<Tech> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "QUATE",
+          "Tech news ",
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 25,
@@ -52,18 +53,18 @@ class _TechState extends State<Tech> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Icon(Icons.format_quote, size: 30),
+                    Icon(Icons.memory, size: 30),
 
                     Row(
                       children: [
                         Text(
-                          "Quotes",
+                          "Tech news ",
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 20,
                           ),
                         ),
-                        SizedBox(width: 215),
+                        SizedBox(width: 170),
 
                         Container(
                           padding: EdgeInsets.symmetric(

@@ -77,6 +77,7 @@ class _HomeState extends State<Home> {
                 height: 40,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
+                  itemCount: categories.length,
                   itemBuilder: (context, index) {
                     return Padding(
                       padding: const EdgeInsets.only(right: 10),

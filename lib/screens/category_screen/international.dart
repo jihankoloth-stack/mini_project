@@ -25,7 +25,7 @@ class _InternationalState extends State<International> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "QUATE",
+          "Inter national news",
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 25,
@@ -51,18 +51,18 @@ class _InternationalState extends State<International> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Icon(Icons.format_quote, size: 30),
-
+                    Icon(Icons.public, size: 30),
+                    SizedBox(width: 5,),
                     Row(
                       children: [
                         Text(
-                          "Quotes",
+                          "Inter national news",
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 20,
                           ),
                         ),
-                        SizedBox(width: 215),
+                        SizedBox(width: 95),
 
                         Container(
                           padding: EdgeInsets.symmetric(

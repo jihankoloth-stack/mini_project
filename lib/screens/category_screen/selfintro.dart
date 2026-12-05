@@ -26,7 +26,7 @@ class _SelfintroState extends State<Selfintro> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "QUATE",
+          "Self Introduction",
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 25,
@@ -44,7 +44,7 @@ class _SelfintroState extends State<Selfintro> {
               Container(
                 height: 50,
                 width: double.infinity,
-                padding: EdgeInsets.all(2),
+                padding: EdgeInsets.symmetric(horizontal: 5),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   color: Color(0xFFD4E4FC),
@@ -52,18 +52,20 @@ class _SelfintroState extends State<Selfintro> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Icon(Icons.format_quote, size: 30),
-
+                    Icon(Icons.record_voice_over, size: 30),
+                        SizedBox(width: 10,),
+                     
                     Row(
                       children: [
                         Text(
-                          "Quotes",
+                          "Self Introduction",
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 20,
                           ),
                         ),
-                        SizedBox(width: 215),
+                        SizedBox(width: 100),
+                      
 
                         Container(
                           padding: EdgeInsets.symmetric(
