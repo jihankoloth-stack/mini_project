@@ -12,51 +12,36 @@ class Bottomnavbar extends StatefulWidget {
 }
 
 class _BottomnavbarState extends State<Bottomnavbar> {
-  int currentindex=0;
+  int currentindex = 0;
 
-  final List<Widget>pages=[
-
+  final List<Widget> pages = [
     Home(),
     Studentspage(),
     Schedulepage(),
     Profile(),
-
   ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: currentindex,
-        children: pages,
-      ),
+      body: IndexedStack(index: currentindex, children: pages),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: currentindex,
-        onTap: (index){
+        onTap: (index) {
           setState(() {
-            currentindex=index;
+            currentindex = index;
           });
         },
         items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "home"),
+          BottomNavigationBarItem(icon: Icon(Icons.groups), label: "home"),
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: "home"
-             ),
-             BottomNavigationBarItem(
-            icon: Icon(Icons.groups),
-            label: "home"
-             ),
-             BottomNavigationBarItem(
             icon: Icon(Icons.calendar_month),
-            label: "home"
-             ),
-             BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: "home"
-             ),
-
-        ]
-        ),
+            label: "home",
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "home"),
+        ],
+      ),
     );
   }
 }
