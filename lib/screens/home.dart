@@ -62,7 +62,9 @@ class _HomeState extends State<Home> {
 
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.students);
+            },
             icon: Icon(Icons.person, color: Colors.white),
           ),
         ],
@@ -128,7 +130,9 @@ class _HomeState extends State<Home> {
                       ),
                     ],
                   ),
-                  TextButton(onPressed: () {}, child: Text("see all")),
+                  TextButton(onPressed: () {
+                    Navigator.pushNamed(context, AppRoutes.morningview);
+                  }, child: Text("see all")),
                 ],
               ),
               SizedBox(height: 10),
@@ -157,7 +161,6 @@ class _HomeState extends State<Home> {
                   ),
                   child: Column(
                     children: [
-                      // Evening Session Header
                       Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(12),
@@ -216,14 +219,12 @@ class _HomeState extends State<Home> {
                         ),
                       ),
 
-                      // Evening Session Content
                       Container(
                         width: double.infinity,
                         padding: EdgeInsets.all(12),
                         color: Colors.white,
                         child: Column(
                           children: [
-                            // Discussion Topic
                             Container(
                               width: double.infinity,
                               padding: EdgeInsets.symmetric(

@@ -8,8 +8,10 @@ import 'package:mini_project/screens/category_screen/selfintro.dart';
 import 'package:mini_project/screens/category_screen/tech.dart';
 import 'package:mini_project/screens/category_screen/wordoftheday.dart';
 import 'package:mini_project/screens/home.dart';
+import 'package:mini_project/screens/morningview.dart';
 import 'package:mini_project/screens/signup.dart';
 import 'package:mini_project/screens/splash.dart';
+import 'package:mini_project/screens/students.dart';
 
 class AppRoutes {
   static String splash="/";
@@ -26,7 +28,7 @@ class AppRoutes {
   static String students  = "/students";                                                                                                                
   static String schedule  = "/schedule";                                                                                                                
   static String profile  = "/profile";                                                                                                                
-
+  static String morningview ="/morningview";
 
  static Map<String,WidgetBuilder>routes={
   
@@ -41,6 +43,8 @@ class AppRoutes {
   nationalnews:(context) => National(),
   international:(context) => International(),
   technews:(context) => Tech(),
+  morningview:(context) => Morningview(),
+  students:(context) => Studentspage(),
 
  };
 }                                                  
