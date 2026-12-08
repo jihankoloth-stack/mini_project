@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:mini_project/screens/BottomNavbar.dart';
 import 'package:mini_project/screens/Login.dart';
 import 'package:mini_project/screens/category_screen/Quote.dart';
 import 'package:mini_project/screens/category_screen/Topic.dart';
@@ -29,6 +30,7 @@ class AppRoutes {
   static String schedule  = "/schedule";                                                                                                                
   static String profile  = "/profile";                                                                                                                
   static String morningview ="/morningview";
+  static String bottomnavbar="/bottomnavbar";
 
  static Map<String,WidgetBuilder>routes={
   
@@ -45,7 +47,7 @@ class AppRoutes {
   technews:(context) => Tech(),
   morningview:(context) => Morningview(),
   students:(context) => Studentspage(),
-
+  bottomnavbar:(context) => Bottomnavbar(),
  };
 }                                                  
 

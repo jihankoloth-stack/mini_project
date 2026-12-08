@@ -10,10 +10,6 @@ class Schedulepage extends StatefulWidget {
 class _SchedulepageState extends State<Schedulepage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Schedul"),
-      ),
-    );
+    return Scaffold(appBar: AppBar(title: Text("Schedul")));
   }
 }

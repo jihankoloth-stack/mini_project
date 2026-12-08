@@ -59,7 +59,7 @@ class _MorningviewState extends State<Morningview> {
               width: double.infinity,
               height: 45,
               child: ElevatedButton(onPressed: (){
-                Navigator.pushNamed(context, AppRoutes.home);
+                Navigator.pushNamed(context, AppRoutes.bottomnavbar);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.buttonColor,

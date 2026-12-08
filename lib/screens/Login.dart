@@ -65,7 +65,7 @@ class _LoginpageState extends State<Loginpage> {
                 SizedBox(height: 40),
                 CustomButton(buttontext: "Login",
                 onPressed: (){
-                  Navigator.pushReplacementNamed(context, AppRoutes.home);
+                  Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
                 }
                  ),
                  SizedBox(height: 20,),

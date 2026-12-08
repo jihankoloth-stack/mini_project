@@ -26,6 +26,14 @@ class _BottomnavbarState extends State<Bottomnavbar> {
       body: IndexedStack(index: currentindex, children: pages),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.white,
+        selectedItemColor:Color(0xFF001047),
+        unselectedItemColor: Colors.grey,
+
+        showSelectedLabels: true,
+        showUnselectedLabels: false,
+
+        elevation: 10,
         currentIndex: currentindex,
         onTap: (index) {
           setState(() {
@@ -33,13 +41,13 @@ class _BottomnavbarState extends State<Bottomnavbar> {
           });
         },
         items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "home"),
-          BottomNavigationBarItem(icon: Icon(Icons.groups), label: "home"),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.groups), label: "Sutudents"),
           BottomNavigationBarItem(
             icon: Icon(Icons.calendar_month),
-            label: "home",
+            label: "Schedule",
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "home"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
         ],
       ),
     );
