@@ -34,17 +34,36 @@ class _SchedulepageState extends State<Schedulepage> {
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: Colors.amber,
+            color: Color(0xFFD4E4FC),
+            borderRadius: BorderRadius.circular(10)
           ),
           
-          child: Column(
-            children: [
-              SizedBox(height: 20,),
-              Text("Morning Session",
-              style: TextStyle(),
-              ),
-              Text("27 November 2026 - 09:00 AM"),
-            ],
+          child:Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children:[ 
+              SizedBox(),
+              Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(height: 20,),
+                Text("Morning Session",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+                ),
+
+                Text("27 November 2026 - 09:00 AM",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+                ),
+                SizedBox(height: 20,),
+                
+              ]
+            ),
+            IconButton(onPressed: (){}, icon: Icon(Icons.calendar_month),
+            )
+            ]
           ),
         )
 
