@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mini_project/Theme/app_theme.dart';
+import 'package:mini_project/widgets/schedule_card.dart';
 
 class Schedulepage extends StatefulWidget {
   const new({super.key});
@@ -12,7 +13,7 @@ class _SchedulepageState extends State<Schedulepage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(appBar: AppBar(
-      title: Text("Schedul",
+      title: Text("Schedule",
       style: TextStyle(
         color: Colors.white,
         fontWeight: FontWeight.bold,
@@ -58,15 +59,22 @@ class _SchedulepageState extends State<Schedulepage> {
                 ),
                 ),
                 SizedBox(height: 20,),
-                
               ]
             ),
             IconButton(onPressed: (){}, icon: Icon(Icons.calendar_month),
             )
             ]
           ),
-        )
-
+        ),
+        SizedBox(height: 10,),
+        Text("Assign Students to Activities",
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 17
+        ),
+        ),
+        SizedBox(height: 10,),
+        ScheduleCard(name: "qoute", topis: "jihan")
         ],
       ),
       )
