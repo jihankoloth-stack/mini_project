@@ -89,6 +89,51 @@ class _SchedulepageState extends State<Schedulepage> {
                     return ScheduleCard(topics: schedule[index]["topics"]!);
                   },
                    ),
+              ),
+              SizedBox(height: 10,),
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color:  Color.fromARGB(255, 218, 227, 241),
+                  borderRadius: BorderRadius.circular(10)
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(height: 10,),
+                    Text("Evening Session",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20
+                    ),
+                    ),
+                    Text("Discussion Topic",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15
+                    ),
+                    ),
+                    SizedBox(height: 10,),
+                    SizedBox(
+                      width: 350,
+                      child: TextField(
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(),
+                          hintText: "Enter your Topic",
+                          labelText: "Topic"
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 20,),
+                  ],
+                ),
+              ),
+              SizedBox(height: 10,),
+              Row(
+                children: [
+                  ElevatedButton(onPressed: (){}, child:Text("Cancel")),
+                  ElevatedButton(onPressed: (){}, child: Text("save"))
+                ],
               )
             ]
           ),
