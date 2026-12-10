@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mini_project/Theme/app_theme.dart';
 
 class ScheduleCard extends StatefulWidget {
   final String topics;
@@ -40,8 +41,10 @@ class _ScheduleCardState extends State<ScheduleCard> {
           Text(widget.topics,
           style: TextStyle(
             fontWeight: FontWeight.bold,
+            color: AppTheme.buttonColor
           ),
           ),
+          SizedBox(height: 2,),
           Container(
             height: 35,
             width: double.infinity,

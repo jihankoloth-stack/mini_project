@@ -44,7 +44,7 @@ class _SchedulepageState extends State<Schedulepage> {
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Color(0xFFD4E4FC),
+                  color: Color.fromARGB(255, 218, 227, 241),
                   borderRadius: BorderRadius.circular(10),
                 ),
 
@@ -87,11 +87,9 @@ class _SchedulepageState extends State<Schedulepage> {
                   itemCount: schedule.length,
                   itemBuilder:(context, index) {
                     return ScheduleCard(topics: schedule[index]["topics"]!);
-                  
                   },
                    ),
               )
-            
             ]
           ),
         ),
