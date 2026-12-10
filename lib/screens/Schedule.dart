@@ -82,8 +82,8 @@ class _SchedulepageState extends State<Schedulepage> {
               ),
               SizedBox(height: 15,),
               Expanded(
+                
                 child: ListView.builder(
-                  
                   itemCount: schedule.length,
                   itemBuilder:(context, index) {
                     return ScheduleCard(topics: schedule[index]["topics"]!);

@@ -22,6 +22,7 @@ class _ScheduleCardState extends State<ScheduleCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: EdgeInsets.only(bottom: 12),
       padding: EdgeInsets.symmetric(
         horizontal:10 ,
         vertical: 5
@@ -36,7 +37,11 @@ class _ScheduleCardState extends State<ScheduleCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           
-          Text(widget.topics),
+          Text(widget.topics,
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
+          ),
           Container(
             height: 35,
             width: double.infinity,
