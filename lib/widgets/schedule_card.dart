@@ -14,6 +14,7 @@ class ScheduleCard extends StatefulWidget {
 class _ScheduleCardState extends State<ScheduleCard> {
   
   String? selectedStudent;
+  
   List<String>students=[
     "Anu",
     "Muhammed Jihan",

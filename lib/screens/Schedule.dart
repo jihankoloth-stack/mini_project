@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:mini_project/Theme/app_theme.dart';
 import 'package:mini_project/widgets/schedule_card.dart';
@@ -118,7 +119,23 @@ class _SchedulepageState extends State<Schedulepage> {
                       width: 350,
                       child: TextField(
                         decoration: InputDecoration(
-                          border: OutlineInputBorder(),
+                          enabledBorder:OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(15),
+                            borderSide: BorderSide(
+                              color: Colors.black,
+                              width: 1.9
+                            )
+                          ) ,
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(15),
+                            borderSide: BorderSide(
+                              color: Colors.black,
+                              width: 1.9
+                            )
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(15)
+                          ),
                           hintText: "Enter your Topic",
                           labelText: "Topic"
                         ),
@@ -130,9 +147,46 @@ class _SchedulepageState extends State<Schedulepage> {
               ),
               SizedBox(height: 10,),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  ElevatedButton(onPressed: (){}, child:Text("Cancel")),
-                  ElevatedButton(onPressed: (){}, child: Text("save"))
+                  SizedBox(
+                    width: 190,
+                  height: 40,
+                  
+                    child: ElevatedButton(
+                      onPressed: (){},
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadiusGeometry.circular(15)
+                        ),
+                        backgroundColor:Colors.white,
+                        foregroundColor: Colors.black,
+                        side: BorderSide(
+                          color: AppTheme.buttonColor,
+                          width:1.5
+                          
+                        ),
+                        
+                      ),
+                       child:Text("Cancel")
+                    )
+                    ),
+                    SizedBox(width: 5,),
+                  SizedBox(
+                    width: 190,
+                    height: 40,
+                    child: ElevatedButton(
+                      onPressed: (){}, 
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadiusGeometry.circular(15)
+                        ),
+                        backgroundColor: AppTheme.buttonColor,
+                        foregroundColor: Colors.white,
+                      ),
+                      child: Text("Save Schedule")
+                    )
+                    )
                 ],
               )
             ]
