@@ -10,6 +10,15 @@ class Schedulepage extends StatefulWidget {
 }
 
 class _SchedulepageState extends State<Schedulepage> {
+  List<Map<String,String>>schedule=[
+    {"topics":"Morning Quote"},
+    {"topics":"Topic Presentation"},
+    {"topics":"Self Introduction"},
+    {"topics":"National news"},
+    {"topics":"InterNational news"},
+    {"topics":"Word of the Day"},
+    
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -71,9 +80,19 @@ class _SchedulepageState extends State<Schedulepage> {
                 "Assign Students to Activities",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
               ),
-              SizedBox(height: 10),
-              ScheduleCard(name: "qoute", topis: "jihan"),
-            ],
+              SizedBox(height: 15,),
+              Expanded(
+                child: ListView.builder(
+                  
+                  itemCount: schedule.length,
+                  itemBuilder:(context, index) {
+                    return ScheduleCard(topics: schedule[index]["topics"]!);
+                  
+                  },
+                   ),
+              )
+            
+            ]
           ),
         ),
       ),
