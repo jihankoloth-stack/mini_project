@@ -63,7 +63,7 @@ class _HomeState extends State<Home> {
         actions: [
           IconButton(
             onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.students);
+              Navigator.pushNamed(context, AppRoutes.profile);
             },
             icon: Icon(Icons.person, color: Colors.white),
           ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mini_project/Routes/app_routes.dart';
 import 'package:mini_project/Theme/app_theme.dart';
+import 'package:mini_project/widgets/profile_card.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -47,9 +49,62 @@ class _ProfileState extends State<Profile> {
             Text("Daily Session Manager",
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              
             ),
-            )
+            ),
+            SizedBox(height: 40,),
+            ProfileCard(
+              name:"My details" ,
+               icon: Icon(Icons.person),
+               iconButton: IconButton(onPressed: (){
+                Navigator.pushNamed(context, AppRoutes.mydetails);
+               },
+                icon:Icon(Icons.arrow_forward_ios)
+                ),
+               ),
+               SizedBox(height: 20,),
+            ProfileCard(
+              name:"Help & Support" ,
+               icon: Icon(Icons.question_mark),
+               iconButton: IconButton(onPressed: (){
+                Navigator.pushNamed(context, AppRoutes.help);
+
+               },
+                icon:Icon(Icons.arrow_forward_ios)
+                ),
+               
+               ),
+               SizedBox(height: 20,),
+            ProfileCard(
+              name:"About App" ,
+               icon: Icon(Icons.info_outline),
+               iconButton: IconButton(onPressed: (){
+                Navigator.pushNamed(context, AppRoutes.appabout);
+
+               },
+                icon:Icon(Icons.arrow_forward_ios)
+                ),
+               ),
+             SizedBox(height: 50,),
+             SizedBox(
+              width: double.infinity,
+              height: 45,
+              child: ElevatedButton(onPressed: (){},
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(10)
+                ),
+                backgroundColor: AppTheme.primaryColor,
+                foregroundColor: Colors.white
+                
+              ),
+               child: Text("Logout",
+               style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 18
+               ),
+               )
+               ),
+             )
 
           ],
         ),

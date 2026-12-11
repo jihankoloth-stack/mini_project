@@ -10,6 +10,10 @@ import 'package:mini_project/screens/category_screen/tech.dart';
 import 'package:mini_project/screens/category_screen/wordoftheday.dart';
 import 'package:mini_project/screens/home.dart';
 import 'package:mini_project/screens/morningview.dart';
+import 'package:mini_project/screens/prl_appabout.dart';
+import 'package:mini_project/screens/prl_help.dart';
+import 'package:mini_project/screens/prl_mydetails.dart';
+import 'package:mini_project/screens/profile.dart';
 import 'package:mini_project/screens/signup.dart';
 import 'package:mini_project/screens/splash.dart';
 import 'package:mini_project/screens/students.dart';
@@ -31,6 +35,9 @@ class AppRoutes {
   static String profile  = "/profile";                                                                                                                
   static String morningview ="/morningview";
   static String bottomnavbar="/bottomnavbar";
+  static String mydetails="/mydetails";
+  static String help="/help";
+  static String appabout="/appabout";
 
  static Map<String,WidgetBuilder>routes={
   
@@ -48,6 +55,11 @@ class AppRoutes {
   morningview:(context) => Morningview(),
   students:(context) => Studentspage(),
   bottomnavbar:(context) => Bottomnavbar(),
+  profile:(context) => Profile(),
+  mydetails:(context) => PrlMydetails(),
+  help:(context) => PrlHelp(),
+  appabout:(context) => PrlAppabout(),
+
  };
 }                                                  
 
