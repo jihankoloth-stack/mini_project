@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mini_project/Routes/app_routes.dart';
 import 'package:mini_project/widgets/custom_button.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Loginpage extends StatefulWidget {
   const Loginpage({super.key});
@@ -10,6 +11,24 @@ class Loginpage extends StatefulWidget {
 }
 
 class _LoginpageState extends State<Loginpage> {
+  final emailcontrollr=TextEditingController();
+  final passwordcontroller=TextEditingController();
+
+  Future<void>login()async{
+  final emali=emailcontrollr.text;
+  final password=passwordcontroller.text;
+
+  
+
+  if(emali=="jihan"&&password=="123"){
+    final prefr=await SharedPreferences.getInstance();
+    await prefr.setBool("isloggedin", true);
+
+  if(!mounted)return;
+   Navigator.pushReplacementNamed(context, AppRoutes.home);
+
+  }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,6 +61,7 @@ class _LoginpageState extends State<Loginpage> {
                 ),
                 SizedBox(height: 80),
                 TextField(
+                  controller: emailcontrollr,
                   decoration: InputDecoration(
                     prefixIcon: Icon(Icons.email),
                     border: OutlineInputBorder(
@@ -53,6 +73,7 @@ class _LoginpageState extends State<Loginpage> {
                 ),
                 SizedBox(height: 15),
                 TextField(
+                  controller: passwordcontroller,
                   decoration: InputDecoration(
                     prefixIcon: Icon(Icons.key),
                     border: OutlineInputBorder(
@@ -65,7 +86,7 @@ class _LoginpageState extends State<Loginpage> {
                 SizedBox(height: 40),
                 CustomButton(buttontext: "Login",
                 onPressed: (){
-                  Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
+                  login();
                 }
                  ),
                  SizedBox(height: 20,),

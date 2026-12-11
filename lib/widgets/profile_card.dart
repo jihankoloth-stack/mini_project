@@ -26,7 +26,6 @@ class ProfileCard extends StatelessWidget {
       leading: icon,
       iconColor:Colors.white,
       trailing: iconButton,
-      // onTap: onTap,
      ),
     );
   }

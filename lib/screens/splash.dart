@@ -3,6 +3,8 @@ import 'package:mini_project/Routes/app_routes.dart';
 
 import 'dart:async';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 class Splashscreen extends StatefulWidget {
   const Splashscreen({super.key});
 
@@ -16,10 +18,21 @@ class _SplashscreenState extends State<Splashscreen> {
     super.initState();
 
     Timer(Duration(seconds: 5), () {
-      if (!mounted) return;
-
-      Navigator.pushReplacementNamed(context, AppRoutes.login);
+     checklogin();
     });
+  }
+
+  Future<void>checklogin()async{
+    final prefe=await SharedPreferences.getInstance();
+    final isloggedin=prefe.getBool("isloggedin")??false;
+
+    if(!mounted)return;
+    if(isloggedin){
+      Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
+    }else{
+      Navigator.pushNamed(context, AppRoutes.login);
+    }
+
   }
 
   @override
