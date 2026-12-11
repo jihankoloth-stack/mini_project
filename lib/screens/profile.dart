@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mini_project/Routes/app_routes.dart';
 import 'package:mini_project/Theme/app_theme.dart';
 import 'package:mini_project/widgets/profile_card.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -11,6 +12,13 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
+  Future<void>logout()async{
+    final prefe=await SharedPreferences.getInstance();
+     await prefe.setBool("isloggedin", false);
+
+     if(!mounted)return;
+     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (route)=>false);
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -88,7 +96,9 @@ class _ProfileState extends State<Profile> {
              SizedBox(
               width: double.infinity,
               height: 45,
-              child: ElevatedButton(onPressed: (){},
+              child: ElevatedButton(onPressed: (){
+                logout();
+              },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadiusGeometry.circular(10)

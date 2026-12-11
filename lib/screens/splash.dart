@@ -17,7 +17,7 @@ class _SplashscreenState extends State<Splashscreen> {
   void initState() {
     super.initState();
 
-    Timer(Duration(seconds: 5), () {
+    Timer(Duration(seconds: 3), () {
      checklogin();
     });
   }
@@ -30,7 +30,7 @@ class _SplashscreenState extends State<Splashscreen> {
     if(isloggedin){
       Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
     }else{
-      Navigator.pushNamed(context, AppRoutes.login);
+      Navigator.pushReplacementNamed(context, AppRoutes.login);
     }
 
   }

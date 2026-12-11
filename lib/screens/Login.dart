@@ -25,7 +25,7 @@ class _LoginpageState extends State<Loginpage> {
     await prefr.setBool("isloggedin", true);
 
   if(!mounted)return;
-   Navigator.pushReplacementNamed(context, AppRoutes.home);
+   Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
 
   }
   }
@@ -74,6 +74,7 @@ class _LoginpageState extends State<Loginpage> {
                 SizedBox(height: 15),
                 TextField(
                   controller: passwordcontroller,
+                  obscureText: true,
                   decoration: InputDecoration(
                     prefixIcon: Icon(Icons.key),
                     border: OutlineInputBorder(
