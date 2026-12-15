@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mini_project/Routes/app_routes.dart';
+import 'package:mini_project/services/auth_services.dart';
 import 'package:mini_project/widgets/custom_textfield.dart';
 
 class Signup extends StatefulWidget {
@@ -22,8 +23,38 @@ class _SignupState extends State<Signup> {
        passwordController.text.isEmpty||
        confirmpasswordController.text.isEmpty
     ){
-     
+     ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Please fill all fields"))
+     );
+     return;
     }
+    if(passwordController.text != confirmpasswordController.text){
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("password do not match"))
+      );
+      return;
+    }
+    
+    bool result =await AuthServices.signup(
+      nameController.text,
+       emailController.text,
+        passwordController.text
+        );
+
+
+        if(!mounted)return;
+        if(result){
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Signup successful"))
+          );
+          Navigator.pushReplacementNamed(context, AppRoutes.login);
+        }else{
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Emali alresdy exists"))
+          );
+
+        }
+        
   }
 
   @override
