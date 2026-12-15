@@ -34,7 +34,7 @@ class _SignupState extends State<Signup> {
       );
       return;
     }
-    
+
     bool result =await AuthServices.signup(
       nameController.text,
        emailController.text,
@@ -120,7 +120,8 @@ class _SignupState extends State<Signup> {
                 width: double.infinity,
                 height: 45,
                 child: ElevatedButton(onPressed: (){
-                  Navigator.pushNamed(context, AppRoutes.login);
+                  // Navigator.pushNamed(context, AppRoutes.login);
+                  signin();
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xFF1D4ED8),

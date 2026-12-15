@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mini_project/Routes/app_routes.dart';
+import 'package:mini_project/services/auth_services.dart';
 import 'package:mini_project/widgets/custom_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -18,16 +19,29 @@ class _LoginpageState extends State<Loginpage> {
   final emali=emailcontrollr.text;
   final password=passwordcontroller.text;
 
-  
+   if (emali.isEmpty||password.isEmpty){
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("please enter all details"))
+      );
+      return;
+      
+   }
+   bool result=AuthServices.login(emali, password);
+   if (result){
+    Navigator.pushReplacementNamed(context, AppRoutes.home);
+   }else{
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Invaild email or password"))
+    );
+   }
+  // if(emali=="jihan"&&password=="123"){
+  //   final prefr=await SharedPreferences.getInstance();
+  //   await prefr.setBool("isloggedin", true);
 
-  if(emali=="jihan"&&password=="123"){
-    final prefr=await SharedPreferences.getInstance();
-    await prefr.setBool("isloggedin", true);
+  // if(!mounted)return;
+  //  Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
 
-  if(!mounted)return;
-   Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
-
-  }
+  // }
   }
   @override
   Widget build(BuildContext context) {
