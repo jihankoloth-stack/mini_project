@@ -10,6 +10,22 @@ class Signup extends StatefulWidget {
 }
 
 class _SignupState extends State<Signup> {
+  final nameController=TextEditingController();
+  final emailController=TextEditingController();
+  final passwordController=TextEditingController();
+  final confirmpasswordController=TextEditingController();
+
+
+  Future<void>signin()async{
+    if(nameController.text.isEmpty||
+       emailController.text.isEmpty||
+       passwordController.text.isEmpty||
+       confirmpasswordController.text.isEmpty
+    ){
+     
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,12 +54,14 @@ class _SignupState extends State<Signup> {
              
               SizedBox(height: 40,),
              CustomTextfield(
+              controller:nameController ,
               hintText:"Full Name" , 
               prefixIcon:Icons.person,
               labelText: "Full Name",
               ), 
               SizedBox(height: 15,),
              CustomTextfield(
+              controller: emailController,
               hintText:"Email Address" , 
               prefixIcon:Icons.person,
               labelText: "Email Address",
@@ -51,6 +69,7 @@ class _SignupState extends State<Signup> {
                SizedBox(height: 15
                ,),
              CustomTextfield(
+              controller: passwordController,
               hintText:"Password" , 
               obscureText: true,
               prefixIcon:Icons.person,
@@ -59,6 +78,7 @@ class _SignupState extends State<Signup> {
                SizedBox(height: 15
                ,),
              CustomTextfield(
+              controller: confirmpasswordController,
               hintText:"Conform Password" , 
               obscureText: true,
               prefixIcon:Icons.person,
@@ -96,7 +116,9 @@ class _SignupState extends State<Signup> {
                   color: Color(0xFF1D4ED8),
                  ),
                  ),
-                 TextButton(onPressed: (){}, 
+                 TextButton(onPressed: (){
+                  Navigator.pushReplacementNamed(context, AppRoutes.login);
+                 }, 
                  child:Text("Login") 
                  )
                 ],

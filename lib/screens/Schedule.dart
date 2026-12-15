@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:mini_project/Routes/app_routes.dart';
 import 'package:mini_project/Theme/app_theme.dart';
 import 'package:mini_project/widgets/schedule_card.dart';
 
@@ -24,6 +25,7 @@ class _SchedulepageState extends State<Schedulepage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Text(
           "Schedule",
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -150,7 +152,7 @@ class _SchedulepageState extends State<Schedulepage> {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   SizedBox(
-                    width: 190,
+                    width: 170,
                   height: 40,
                   
                     child: ElevatedButton(
@@ -168,15 +170,21 @@ class _SchedulepageState extends State<Schedulepage> {
                         ),
                         
                       ),
-                       child:Text("Cancel")
+                       child:Text("Cancel",
+                       style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                       ),
+                       )
                     )
                     ),
-                    SizedBox(width: 5,),
+                    SizedBox(width: 1,),
                   SizedBox(
-                    width: 190,
+                    width: 170,
                     height: 40,
                     child: ElevatedButton(
-                      onPressed: (){}, 
+                      onPressed: (){
+                        Navigator.pushNamed(context, AppRoutes.bottomnavbar);
+                      }, 
                       style: ElevatedButton.styleFrom(
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadiusGeometry.circular(15)
@@ -184,7 +192,11 @@ class _SchedulepageState extends State<Schedulepage> {
                         backgroundColor: AppTheme.buttonColor,
                         foregroundColor: Colors.white,
                       ),
-                      child: Text("Save Schedule")
+                      child: Text("Save Schedule",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                       ),
+                      )
                     )
                     )
                 ],

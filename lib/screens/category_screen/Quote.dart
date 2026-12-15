@@ -62,7 +62,7 @@ class _QuoteState extends State<Quote> {
                             fontSize: 20,
                           ),
                         ),
-                        SizedBox(width: 215),
+                        SizedBox(width: 200),
 
                         Container(
                           padding: EdgeInsets.symmetric(
@@ -97,8 +97,6 @@ class _QuoteState extends State<Quote> {
                 ],
               ),
               SizedBox(height: 10),
-              //  CategoryCard(name: "jihan"),
-              //  CategoryCard(name: "jihan"),
               Expanded(
                 child: ListView.builder(
                   itemCount: students.length,

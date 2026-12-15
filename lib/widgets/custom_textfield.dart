@@ -5,11 +5,13 @@ class CustomTextfield extends StatelessWidget {
   final IconData prefixIcon;
   final bool obscureText;
   final String labelText;
+  final TextEditingController controller;
   const CustomTextfield({super.key,
   required this.hintText,
   required this.prefixIcon,
   this.obscureText=false,
   required this.labelText,
+  required this.controller,
   });
 
   @override
