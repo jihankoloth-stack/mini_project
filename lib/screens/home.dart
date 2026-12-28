@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:mini_project/Routes/app_routes.dart';
 import 'package:mini_project/widgets/category_button.dart';
 import 'package:mini_project/widgets/students_card.dart';
@@ -11,6 +12,22 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  String name="";
+
+  @override
+  void initState() {
+    super.initState();
+                                 
+ var userBox = Hive.box("users");
+var sessionBox = Hive.box("session");
+
+String email = sessionBox.get("email");
+
+var user = userBox.get(email);
+
+ name = user["name"];
+  }
+
   List <Map<String,String>>students=[
     {"name":"Muhammed Jihan","topic":"Quote"},
     {"name":"Scarlett","topic":"Topic Presentation"},
@@ -41,7 +58,7 @@ class _HomeState extends State<Home> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Hello,Admin...",
+              "Hello, $name...",
               style: TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,

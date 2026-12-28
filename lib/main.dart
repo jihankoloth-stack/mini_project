@@ -7,6 +7,7 @@ void main()async{
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await Hive.openBox("Users"); 
+  await Hive.openBox("session");
   runApp(JKapp());
 }
 class JKapp extends StatelessWidget {

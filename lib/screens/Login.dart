@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:mini_project/Routes/app_routes.dart';
 import 'package:mini_project/services/auth_services.dart';
 import 'package:mini_project/widgets/custom_button.dart';
@@ -15,18 +16,21 @@ class _LoginpageState extends State<Loginpage> {
   final passwordcontroller=TextEditingController();
 
   Future<void>login()async{
-  final emali=emailcontrollr.text;
+  final email=emailcontrollr.text;
   final password=passwordcontroller.text;
 
-   if (emali.isEmpty||password.isEmpty){
+   if (email.isEmpty||password.isEmpty){
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text("please enter all details"))
       );
       return;
       
    }
-   bool result=AuthServices.login(emali, password);
+   bool result=AuthServices.login(email, password);
    if (result){
+    var sessionBox=Hive.box("session");
+    await sessionBox.put("email", email.trim().toLowerCase());
+
     Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
    }else{
     ScaffoldMessenger.of(context).showSnackBar(
