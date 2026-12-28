@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class PrlMydetails extends StatefulWidget {
-  const new({super.key});
+  const PrlMydetails({super.key});
 
   @override
   State<PrlMydetails> createState() => _PrlMydetailsState();

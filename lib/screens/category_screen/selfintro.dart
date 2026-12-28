@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mini_project/widgets/category_card.dart';
 
 class Selfintro extends StatefulWidget {
-  const new({super.key});
+  const Selfintro({super.key});
 
   @override
   State<Selfintro> createState() => _SelfintroState();

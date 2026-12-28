@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class CategoryCard extends StatelessWidget {
   final String name;
 
-  const new({super.key, required this.name});
+  const CategoryCard({super.key, required this.name});
 
   @override
   Widget build(BuildContext context) {

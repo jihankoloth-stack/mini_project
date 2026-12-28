@@ -5,7 +5,7 @@ import 'package:mini_project/Theme/app_theme.dart';
 import 'package:mini_project/widgets/schedule_card.dart';
 
 class Schedulepage extends StatefulWidget {
-  const new({super.key});
+  const Schedulepage({super.key});
 
   @override
   State<Schedulepage> createState() => _SchedulepageState();

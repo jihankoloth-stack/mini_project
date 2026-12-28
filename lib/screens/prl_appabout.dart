@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class PrlAppabout extends StatefulWidget {
-  const new({super.key});
+  const PrlAppabout({super.key});
 
   @override
   State<PrlAppabout> createState() => _PrlAppaboutState();

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mini_project/widgets/category_card.dart';
 
 class Tech extends StatefulWidget {
-  const new({super.key});
+  const Tech({super.key});
 
   @override
   State<Tech> createState() => _TechState();

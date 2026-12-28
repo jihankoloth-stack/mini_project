@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mini_project/widgets/category_card.dart';
 
 class Wordoftheday extends StatefulWidget {
-  const new({super.key});
+  const Wordoftheday({super.key});
 
   @override
   State<Wordoftheday> createState() => _WordofthedayState();

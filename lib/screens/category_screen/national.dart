@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mini_project/widgets/category_card.dart';
 
 class National extends StatefulWidget {
-  const new({super.key});
+  const National({super.key});
 
   @override
   State<National> createState() => _NationalState();
