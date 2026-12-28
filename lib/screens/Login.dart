@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:mini_project/Routes/app_routes.dart';
 import 'package:mini_project/services/auth_services.dart';
 import 'package:mini_project/widgets/custom_button.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class Loginpage extends StatefulWidget {
   const Loginpage({super.key});
@@ -28,7 +27,7 @@ class _LoginpageState extends State<Loginpage> {
    }
    bool result=AuthServices.login(emali, password);
    if (result){
-    Navigator.pushReplacementNamed(context, AppRoutes.home);
+    Navigator.pushReplacementNamed(context, AppRoutes.bottomnavbar);
    }else{
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text("Invaild email or password"))

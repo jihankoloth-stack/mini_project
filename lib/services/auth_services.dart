@@ -6,17 +6,17 @@ class AuthServices {
   // sign up
  static Future<bool> signup(
   String name,
-  String eamil,
+  String email,
   String password,
  )async{
- eamil.trim().toLowerCase();
+ email.trim().toLowerCase();
 
- if(userbox.containsKey(eamil)){
+ if(userbox.containsKey(email)){
   return false;
  }
- await userbox.put(eamil, {
+ await userbox.put(email, {
   "name":name,
-  "email":eamil,
+  "email":email,
   "password":password,
  });
  return true;
