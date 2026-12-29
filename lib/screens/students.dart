@@ -1,6 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:mini_project/Theme/app_theme.dart';
+import 'package:mini_project/services/student_services.dart';
 import 'package:mini_project/widgets/addstudents.dart';
 
 class Studentspage extends StatefulWidget {
@@ -11,13 +15,15 @@ class Studentspage extends StatefulWidget {
 }
 
 class _StudentspageState extends State<Studentspage> {
+  final service=StudentServices();
+
   var studentBox=Hive.box("students");
 
   // List<Map<String, String>> addstudents = [
   //   {"name": "Muhammed Jihan"},
   //   {"name": "Scarlett"},
   //   {"name": "Chris Hemsworth"},
-  //   {"name": "John Wick"},
+  //   {"name": "John Wick"}, 
   //   {"name": "Tony Stark"},
   //   {"name": "Chris Evans"},
   // ];
@@ -38,11 +44,23 @@ class _StudentspageState extends State<Studentspage> {
           child: Column(
             children: [
               Expanded(
-                child: ListView.builder(
-                  itemCount: addstudents.length,
-                  itemBuilder: (context, index) {
-                    return Addstudents(name: addstudents[index]["name"]!);
-                  },
+                child: ValueListenableBuilder(
+                  valueListenable: service.box.listenable(),
+                  builder: (context, box, child) {
+                    final students=service.list();
+
+                    if (students.isEmpty){
+                      return Center(
+                        child: Text("students not added yet"),
+                      );
+                    }
+                    return ListView.builder(
+                      itemCount: students.length,
+                      itemBuilder: (context, index) {
+                        return Addstudents(name: students[index].name);
+                      },
+                    );
+                  }
                 ),
               ),
             ],
