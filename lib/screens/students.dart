@@ -14,18 +14,28 @@ class Studentspage extends StatefulWidget {
 }
 
 class _StudentspageState extends State<Studentspage> {
+  final nameController=TextEditingController();
   final service=StudentServices();
 
   var studentBox=Hive.box<StudentModel>("students");
 
-  // List<Map<String, String>> addstudents = [
-  //   {"name": "Muhammed Jihan"},
-  //   {"name": "Scarlett"},
-  //   {"name": "Chris Hemsworth"},
-  //   {"name": "John Wick"}, 
-  //   {"name": "Tony Stark"},
-  //   {"name": "Chris Evans"},
-  // ];
+ void addstudents()async{
+String name =nameController.text;
+
+if (name.isEmpty){
+ return;
+}
+
+if (name.isNotEmpty){
+StudentModel students =StudentModel(name: name);
+
+await service.savestudent(students);
+
+nameController.clear();
+
+Navigator.pop(context);
+}
+ }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -83,20 +93,55 @@ class _StudentspageState extends State<Studentspage> {
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Center(
                   child: Container(
+                    height: 5,
+                    width: 40,
                     decoration: BoxDecoration(
                       color: Colors.grey,
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                )
+                ),
+                SizedBox(height: 25,),
+                Text("Add Students",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+                ),
+                SizedBox(height: 20,),
+                TextField(
+                  controller: nameController,
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10)
+                    ),
+                    hintText: "Add Students",
+                    labelText: "Add Students",
+                  ),
+                ),
+               SizedBox(height: 20,),
+               SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.buttonColor,
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: (){
+                    addstudents();
+                  },
+                 child: Text("Save Students"),
+                 ),
+               ),
+               SizedBox(height: 20,)
               ],
             ),
            );
-           });
+           }
+           );
         },
         child: Icon(Icons.add),
       ),
