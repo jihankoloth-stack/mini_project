@@ -9,7 +9,7 @@ class AuthServices {
   String email,
   String password,
  )async{
- email.trim().toLowerCase();
+ email=email.trim().toLowerCase();
 
  if(userbox.containsKey(email)){
   return false;

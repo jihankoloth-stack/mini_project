@@ -1,9 +1,8 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:mini_project/Theme/app_theme.dart';
+import 'package:mini_project/models/student_model.dart';
 import 'package:mini_project/services/student_services.dart';
 import 'package:mini_project/widgets/addstudents.dart';
 
@@ -17,7 +16,7 @@ class Studentspage extends StatefulWidget {
 class _StudentspageState extends State<Studentspage> {
   final service=StudentServices();
 
-  var studentBox=Hive.box("students");
+  var studentBox=Hive.box<StudentModel>("students");
 
   // List<Map<String, String>> addstudents = [
   //   {"name": "Muhammed Jihan"},
@@ -68,7 +67,37 @@ class _StudentspageState extends State<Studentspage> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+           builder: (context){
+           return Container(
+            padding: EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(25),
+              )
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.grey,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                )
+              ],
+            ),
+           );
+           });
+        },
         child: Icon(Icons.add),
       ),
     );
