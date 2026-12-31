@@ -1,16 +1,31 @@
+
 import 'package:flutter/material.dart';
+import 'package:mini_project/services/student_services.dart';
 
 class Addstudents extends StatelessWidget {
   final String name;
-  const Addstudents({super.key,required this.name});
+  final int index;
+  // final int editindex;
+  final VoidCallback onEdit;
+  
 
+   Addstudents({super.key,
+   required this.name,
+   required this.index,
+   required this.onEdit
+  //  required this.editindex
+   });
+
+  final service=StudentServices();
+   
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context){
     return Card(
       color: Color.fromARGB(255, 223, 233, 249),
       elevation: 3,
       child: ListTile(
-        title: Text(name,
+        title: Text(
+          name,
         style: TextStyle(
           fontWeight: FontWeight.bold,
         ),
@@ -22,8 +37,10 @@ class Addstudents extends StatelessWidget {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            IconButton(onPressed: (){}, icon: Icon(Icons.edit)),
-            IconButton(onPressed: (){}, icon: Icon(Icons.delete)),
+            IconButton(onPressed: onEdit, icon: Icon(Icons.edit)),
+            IconButton(onPressed: ()async{
+            await service.delete(index);
+            }, icon: Icon(Icons.delete)),
           ],
         ),
       ),

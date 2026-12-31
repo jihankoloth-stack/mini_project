@@ -7,15 +7,19 @@ import 'package:mini_project/services/student_services.dart';
 import 'package:mini_project/widgets/addstudents.dart';
 
 class Studentspage extends StatefulWidget {
-  const Studentspage({super.key});
+
+  const Studentspage({super.key,});
 
   @override
   State<Studentspage> createState() => _StudentspageState();
 }
 
 class _StudentspageState extends State<Studentspage> {
+ 
   final nameController=TextEditingController();
   final service=StudentServices();
+  int? editIndex;
+  
 
   var studentBox=Hive.box<StudentModel>("students");
 
@@ -33,9 +37,49 @@ await service.savestudent(students);
 
 nameController.clear();
 
+if(mounted){
 Navigator.pop(context);
+
+}
+
 }
  }
+void showStudentSheet(){
+  showModalBottomSheet(context: context,
+  isScrollControlled: true,
+  backgroundColor: Colors.transparent,
+   builder: (context){
+  return Container(
+    padding: EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(25),
+      )
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(editIndex == null ?"Add Students":"Edit Students",
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+        ),
+        ),
+        SizedBox(height: 20,),
+        TextField(
+          
+        )
+
+      ],
+    ),
+  );
+   }
+   );
+}
+ void editStudent(int index) {
+  nameController.text = service.list()[index].name;
+  showStudentSheet();
+}
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,7 +110,12 @@ Navigator.pop(context);
                     return ListView.builder(
                       itemCount: students.length,
                       itemBuilder: (context, index) {
-                        return Addstudents(name: students[index].name);
+                        return Addstudents(name: students[index].name,
+                        index: index,
+                        onEdit: (){
+                          editStudent(index);
+                        },
+                        );
                       },
                     );
                   }
@@ -78,6 +127,7 @@ Navigator.pop(context);
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
+   
           showModalBottomSheet(
             context: context,
             isScrollControlled: true,
