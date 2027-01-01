@@ -14,12 +14,12 @@ class Studentspage extends StatefulWidget {
   State<Studentspage> createState() => _StudentspageState();
 }
 
-class _StudentspageState extends State<Studentspage> {
+ class _StudentspageState extends State<Studentspage> {
  
   final nameController=TextEditingController();
   final service=StudentServices();
   int? editIndex;
-  
+   
 
   var studentBox=Hive.box<StudentModel>("students");
 
@@ -33,8 +33,13 @@ if (name.isEmpty){
 if (name.isNotEmpty){
 StudentModel students =StudentModel(name: name);
 
-await service.savestudent(students);
+if(editIndex == null){
+  await service.savestudent(students);
+}else{
+  await service.update(editIndex!, students);
 
+}
+editIndex =null;
 nameController.clear();
 
 if(mounted){
@@ -67,8 +72,23 @@ void showStudentSheet(){
         ),
         SizedBox(height: 20,),
         TextField(
-          
-        )
+          controller: nameController,
+          decoration: InputDecoration(
+            border: OutlineInputBorder(),
+            hintText: "Add Students",
+            labelText: "Add Students"
+          ),
+        ),
+        SizedBox(height: 20,),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(onPressed: ()async{
+          addstudents();
+          },
+           child: Text(editIndex == null ?"Save Students" : "Update Student")
+           ),
+        ),
+        SizedBox(height: 20,),
 
       ],
     ),
@@ -77,6 +97,7 @@ void showStudentSheet(){
    );
 }
  void editStudent(int index) {
+  editIndex =index;
   nameController.text = service.list()[index].name;
   showStudentSheet();
 }
@@ -127,71 +148,9 @@ void showStudentSheet(){
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-   
-          showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-           builder: (context){
-           return Container(
-            padding: EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(25),
-              )
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Center(
-                  child: Container(
-                    height: 5,
-                    width: 40,
-                    decoration: BoxDecoration(
-                      color: Colors.grey,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 25,),
-                Text("Add Students",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-                ),
-                SizedBox(height: 20,),
-                TextField(
-                  controller: nameController,
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10)
-                    ),
-                    hintText: "Add Students",
-                    labelText: "Add Students",
-                  ),
-                ),
-               SizedBox(height: 20,),
-               SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.buttonColor,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: (){
-                    addstudents();
-                  },
-                 child: Text("Save Students"),
-                 ),
-               ),
-               SizedBox(height: 20,)
-              ],
-            ),
-           );
-           }
-           );
+          editIndex = null;
+          nameController.clear();
+       showStudentSheet();
         },
         child: Icon(Icons.add),
       ),
