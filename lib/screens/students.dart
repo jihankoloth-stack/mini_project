@@ -85,6 +85,10 @@ void showStudentSheet(){
           child: ElevatedButton(onPressed: ()async{
           addstudents();
           },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppTheme.buttonColor,
+            foregroundColor: Colors.white,
+          ),
            child: Text(editIndex == null ?"Save Students" : "Update Student")
            ),
         ),
