@@ -1,11 +1,11 @@
 
 import 'package:flutter/material.dart';
+import 'package:mini_project/models/student_model.dart';
 import 'package:mini_project/services/student_services.dart';
 
 class Addstudents extends StatelessWidget {
   final String name;
   final int index;
-  // final int editindex;
   final VoidCallback onEdit;
   
 
@@ -13,11 +13,11 @@ class Addstudents extends StatelessWidget {
    required this.name,
    required this.index,
    required this.onEdit
-  //  required this.editindex
    });
 
   final service=StudentServices();
-   
+
+
   @override
   Widget build(BuildContext context){
     return Card(
